@@ -1,25 +1,27 @@
-import { rapidusShare } from "./rapidus-share";
-import { ozrabas } from "./ozrabas";
 import { hrms } from "./hrms";
+import { ozrabas } from "./ozrabas";
+import { rapidusShare } from "./rapidus-share";
+import { uncleLau } from "./unclelau";
 import { sparkLove } from "./spark-love";
 import { sulaimania } from "./sulaimania";
+import { gymsharkEcommerce } from "./gymshark-ecommerce";
 import { aiMobileApp } from "./ai-mobile-app";
 import { expenseManagement } from "./expense-management";
 import { loginComponent } from "./login-component";
-import { uncleLau } from "./unclelau";
 import { realTimeChat } from "./real-time-chat";
 import { Project } from "@/types/project";
 
 export const allProjects: Project[] = [
-  rapidusShare,
-  ozrabas,
   hrms,
+  ozrabas,
+  rapidusShare,
+  uncleLau,
   sparkLove,
   sulaimania,
+  gymsharkEcommerce,
   aiMobileApp,
   expenseManagement,
   loginComponent,
-  uncleLau,
   realTimeChat,
 ];
 

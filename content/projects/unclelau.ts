@@ -2,39 +2,53 @@ import { Project } from "@/types/project";
 
 export const uncleLau: Project = {
   slug: "unclelau",
-  title: "UncleLau Service Platform",
+  title: "UncleLau — Multi-App Service Platform",
   confidenceLevel: "Client Work",
   category: "Flagship",
   businessProblem:
-    "A service company needed a comprehensive suite of applications (Customer, Technician, and Partner) to manage bookings, track services, and handle operations.",
+    "An on-demand service business required a coordinated three-app mobile ecosystem — Customer, Technician, and Partner applications — to handle service bookings, live communication, job dispatch, and field navigation.",
   technicalProblem:
-    "Building three interconnected applications with real-time syncing, GPS navigation, and live chat, while maintaining a unified backend architecture.",
-  architectureDiagramId: "unclelau-architecture",
-  technologies: ["Flutter", "Dart", "Firebase", "Google Maps SDK", "WebSocket"],
+    "Synchronizing real-time booking statuses, GPS-based job navigation, and two-way chat across three distinct user roles while keeping each Flutter app fast and maintainable.",
+  technologies: ["Flutter", "Dart", "Firebase", "WebSockets", "Google Maps", "REST APIs"],
   engineeringDecisions: [
     {
-      decision: "Three Distinct Applications",
-      rationale: "Separated Customer, Technician, and Partner apps to provide tailored features and reduce bloat in a single monolithic app.",
-      tradeoffs: ["Increases development overhead and requires synchronized release cycles."]
+      decision: "Three role-tailored Flutter applications",
+      rationale:
+        "Separated Customer, Technician, and Partner workflows into dedicated applications so each user group gets a focused interface without unrelated role bloat.",
+      tradeoffs: ["Requires coordinated versioning and shared API contracts across three apps."],
     },
     {
-      decision: "Integrated GPS and Live Chat",
-      rationale: "Essential for technician tracking and seamless customer-technician communication, improving service reliability.",
-      tradeoffs: ["Battery drain concerns for the technician app requiring optimized background location tracking."]
-    }
+      decision: "Real-time chat with Firebase and WebSockets",
+      rationale:
+        "Combined low-latency socket events with Firebase messaging/notifications so customers and technicians stay updated on job progress and messages.",
+      tradeoffs: ["Required careful subscription cleanup on widget disposal to prevent memory leaks."],
+    },
+    {
+      decision: "Google Maps integration for technician navigation",
+      rationale:
+        "Embedded live map views, route guidance, and location updates directly inside the Technician application to streamline on-site arrivals.",
+      tradeoffs: ["Needed mindful location polling intervals to balance accuracy with device battery life."],
+    },
   ],
-  performance: "Optimized map rendering and efficient socket connections ensure real-time status updates without significant battery drain.",
-  security: "Implemented role-based access control to ensure data isolation between customers, technicians, and partners.",
-  scalability: "Backend architecture designed to handle a high volume of concurrent real-time tracking requests.",
-  screenshots: {
-    hero: "/images/projects/unclelau/hero.png",
-  },
+  performance:
+    "Diagnosed and eliminated StreamController leaks and tuned map marker updates for stable long-running field sessions.",
+  security:
+    "Role-scoped authentication ensures customers, technicians, and partners only access bookings and data belonging to their scope.",
+  scalability:
+    "Modular service layer across bookings, chat, and location updates supports adding new service categories cleanly.",
+  screenshots: {},
   lessonsLearned: {
-    wentWell: ["Separating the apps allowed for specialized user experiences and faster iterations for specific user roles."],
-    wouldChange: ["Implement a unified shared package for common UI components and models to reduce code duplication."],
-    techDebt: ["Some shared business logic is currently duplicated across the three codebases."],
-    future: ["Introduce AI-based scheduling and route optimization for technicians."],
+    wentWell: [
+      "Dedicated apps for each role kept UX clear and reduced onboarding friction for field technicians and partners.",
+    ],
+    wouldChange: [
+      "Extract shared UI primitives and domain models into an internal Dart package earlier.",
+    ],
+    techDebt: ["Some validation and formatting utilities were initially duplicated across apps."],
+    future: ["Expand partner analytics and automated technician dispatch tooling."],
   },
-  engineeringImpact: ["Delivered a complete digital ecosystem that streamlined service operations and improved customer satisfaction."],
+  engineeringImpact: [
+    "Delivered the Customer, Technician, and Partner Flutter suite with appointment booking, real-time chat, and GPS-based job navigation.",
+  ],
   lastUpdated: "2026-07-31",
 };

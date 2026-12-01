@@ -3,136 +3,245 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, X, Download, ArrowUpRight, Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
+import { navigationLinks, profileConfig } from "@/content/portfolio-data";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Architecture", href: "/architecture" },
-  { label: "Systems", href: "/systems" },
-  { label: "Writing", href: "/writing" },
-  { label: "Now", href: "/now" },
-];
 
 export function Navbar() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [isOpen, setIsOpen] = React.useState(false);
+  const [activeSection, setActiveSection] = React.useState<string>("home");
   const [scrolled, setScrolled] = React.useState(false);
 
   React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
 
-  // Close mobile menu on route change
+      if (!isHome) return;
+
+      const sections = navigationLinks
+        .map((item) => document.getElementById(item.id))
+        .filter((el): el is HTMLElement => el !== null);
+
+      const scrollMarker = window.scrollY + 120;
+      let current = "home";
+      for (const section of sections) {
+        if (section.offsetTop <= scrollMarker) {
+          current = section.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
   React.useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    if (isHome) {
+      e.preventDefault();
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveSection(id);
+      }
+      setIsOpen(false);
+    }
+  }
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-transparent"
+        "sticky top-0 z-50 w-full border-b transition-colors duration-200",
+        scrolled
+          ? "border-[#242833] bg-[#0B0C0F]/95 backdrop-blur-sm"
+          : "border-[#242833]/80 bg-[#0B0C0F]/90 backdrop-blur-sm"
       )}
     >
-      <div className="container max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 relative z-50">
-        <div className={cn(
-          "flex items-center justify-between h-14 lg:h-16 px-6 rounded-full transition-all duration-500",
-          scrolled 
-            ? "bg-[#0b1021]/90 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]" 
-            : "bg-[#0f152e]/50 backdrop-blur-md border border-white/5"
-        )}>
-          {/* Logo */}
+      <div className="section-shell flex h-16 items-center justify-between gap-4">
+        {/* Brand & Availability */}
+        <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="text-white font-display text-xl font-bold tracking-tight hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
+            className="font-display text-base font-bold tracking-tight text-[#F3F4F6] transition-colors hover:text-[#3B82F6]"
           >
-            A.
+            {profileConfig.name}
           </Link>
+          <span className="hidden items-center gap-1.5 rounded border border-[#242833] bg-[#171A21] px-2 py-0.5 sm:inline-flex">
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+              Available
+            </span>
+          </span>
+        </div>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-2">
-            {NAV_LINKS.map((link) => (
+        {/* Desktop Links */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
+          {navigationLinks.map((link) => {
+            const isActive = isHome
+              ? activeSection === link.id
+              : link.id === "projects" && pathname.startsWith("/projects");
+
+            return (
               <Link
-                key={link.href}
+                key={link.id}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.id)}
                 className={cn(
-                  "px-4 py-2 rounded-full text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
-                  pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href))
-                    ? "text-cyan-300 bg-white/5"
-                    : "text-slate-300 hover:text-white hover:bg-white/5"
+                  "relative py-1 font-mono text-xs uppercase tracking-wider transition-colors",
+                  isActive
+                    ? "font-medium text-[#F3F4F6]"
+                    : "text-[#9CA3AF] hover:text-[#F3F4F6]"
                 )}
               >
                 {link.label}
+                {isActive ? (
+                  <span
+                    className="absolute inset-x-0 -bottom-[2px] h-[2px] bg-[#3B82F6]"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </Link>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Actions */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link
-              href="/about"
-              className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
-            >
-              Resume
-            </Link>
-            <div className="w-px h-4 bg-white/20"></div>
-            <Link
-              href="/#contact"
-              className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all hover:shadow-cyan-500/40 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              Contact
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow rounded-md"
-            aria-label="Toggle menu"
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-2.5 md:flex">
+          <a
+            href={profileConfig.resumePath}
+            download={profileConfig.resumeFileName}
+            className="inline-flex h-9 items-center gap-1.5 rounded border border-[#242833] bg-[#12141A] px-3.5 font-mono text-xs uppercase tracking-wider text-[#D1D5DB] transition-colors hover:border-[#363C4D] hover:text-[#F3F4F6]"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            <Download size={14} aria-hidden="true" />
+            <span>Download Resume</span>
+          </a>
+          <Link
+            href="/#contact"
+            onClick={(e) => handleNavClick(e, "contact")}
+            className="inline-flex h-9 items-center gap-1.5 rounded bg-[#3B82F6] px-4 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#2563EB]"
+          >
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Mobile & Tablet Actions */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={profileConfig.resumePath}
+            download={profileConfig.resumeFileName}
+            className="inline-flex h-9 items-center gap-1 rounded border border-[#242833] bg-[#12141A] px-2.5 font-mono text-[11px] uppercase tracking-wider text-[#D1D5DB] md:hidden"
+          >
+            <Download size={13} aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-[#242833] bg-[#12141A] text-[#F3F4F6] transition-colors hover:border-[#363C4D]"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation-drawer"
+          >
+            {isOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav Overlay */}
-      {isOpen && (
-        <div className="md:hidden fixed inset-0 z-40 bg-[#030510]/95 backdrop-blur-2xl overflow-y-auto pt-24 pb-8">
-          <nav className="flex flex-col px-6 gap-2">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "px-4 py-4 rounded-xl text-lg font-medium transition-colors",
-                  pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href))
-                    ? "bg-white/10 text-white"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="h-px bg-white/10 my-4" />
-            <Link
-              href="/about"
-              className="px-4 py-4 rounded-xl text-lg font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+      {/* Mobile & Tablet Navigation Drawer */}
+      {isOpen ? (
+        <div
+          id="mobile-navigation-drawer"
+          className="border-t border-[#242833] bg-[#0B0C0F] px-4 pb-6 pt-4 lg:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#242833]/60">
+            {navigationLinks.map((link) => {
+              const isActive = isHome
+                ? activeSection === link.id
+                : link.id === "projects" && pathname.startsWith("/projects");
+              return (
+                <Link
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className={cn(
+                    "flex min-h-[44px] items-center justify-between py-3 font-mono text-xs uppercase tracking-wider transition-colors",
+                    isActive ? "font-semibold text-[#3B82F6]" : "text-[#D1D5DB] hover:text-white"
+                  )}
+                >
+                  <span>{link.label}</span>
+                  <span className="text-[#6B7280]" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#242833] pt-4">
+            <a
+              href={profileConfig.resumePath}
+              download={profileConfig.resumeFileName}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded border border-[#242833] bg-[#12141A] px-3 font-mono text-xs uppercase tracking-wider text-[#F3F4F6]"
             >
-              Resume
-            </Link>
+              <Download size={14} aria-hidden="true" />
+              <span>Resume PDF</span>
+            </a>
             <Link
               href="/#contact"
-              className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-white px-4 text-base font-medium text-slate-950 transition-colors hover:bg-slate-200"
+              onClick={(e) => handleNavClick(e, "contact")}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded bg-[#3B82F6] px-3 font-mono text-xs font-semibold uppercase tracking-wider text-white"
             >
-              Get in touch
+              <span>Let&apos;s Talk</span>
             </Link>
-          </nav>
+          </div>
+
+          <div className="mt-4 flex items-center justify-between border-t border-[#242833] pt-4 font-mono text-xs text-[#9CA3AF]">
+            <a
+              href={profileConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white"
+            >
+              <GitHubIcon size={14} />
+              GitHub
+            </a>
+            <a
+              href={profileConfig.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white"
+            >
+              <LinkedInIcon size={14} />
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${profileConfig.email}`}
+              className="inline-flex items-center gap-1.5 hover:text-white"
+            >
+              <Mail size={14} aria-hidden="true" />
+              Email
+            </a>
+          </div>
         </div>
-      )}
+      ) : null}
     </header>
   );
 }

@@ -17,31 +17,28 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background:
-            "radial-gradient(circle at top left, rgba(34,211,238,0.35), transparent 35%), radial-gradient(circle at bottom right, rgba(124,58,237,0.5), transparent 40%), linear-gradient(180deg, #050816, #091224)",
+          backgroundColor: "#0B0C0F",
         }}
       >
         <div
           style={{
-            width: 280,
-            height: 280,
-            borderRadius: 72,
+            width: 360,
+            height: 360,
+            borderRadius: 48,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "white",
-            fontSize: 150,
+            color: "#F3F4F6",
+            fontSize: 180,
             fontWeight: 700,
-            border: "1px solid rgba(255,255,255,0.12)",
-            background: "rgba(255,255,255,0.06)",
-            backdropFilter: "blur(16px)",
-            boxShadow: "0 20px 80px rgba(8,15,31,0.45)",
+            border: "4px solid #242833",
+            backgroundColor: "#12141A",
           }}
         >
           AA
         </div>
       </div>
     ),
-    size,
+    size
   );
 }

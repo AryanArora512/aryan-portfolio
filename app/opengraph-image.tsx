@@ -15,9 +15,8 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background:
-            "radial-gradient(circle at top left, rgba(34,211,238,0.25), transparent 30%), radial-gradient(circle at top right, rgba(124,58,237,0.28), transparent 35%), linear-gradient(180deg, #050816, #091224)",
-          color: "white",
+          backgroundColor: "#0B0C0F",
+          color: "#F3F4F6",
           padding: "56px",
           fontFamily: "sans-serif",
         }}
@@ -28,9 +27,9 @@ export default function OpenGraphImage() {
             flexDirection: "column",
             justifyContent: "space-between",
             width: "100%",
-            borderRadius: 36,
-            border: "1px solid rgba(255,255,255,0.12)",
-            background: "rgba(255,255,255,0.05)",
+            borderRadius: 12,
+            border: "1px solid #242833",
+            backgroundColor: "#12141A",
             padding: "48px",
           }}
         >
@@ -44,77 +43,86 @@ export default function OpenGraphImage() {
             <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
               <div
                 style={{
-                  width: 74,
-                  height: 74,
-                  borderRadius: 24,
+                  width: 64,
+                  height: 64,
+                  borderRadius: 8,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 34,
+                  fontSize: 28,
                   fontWeight: 700,
-                  background: "rgba(255,255,255,0.08)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  backgroundColor: "#171A21",
+                  border: "1px solid #242833",
+                  color: "#3B82F6",
                 }}
               >
                 AA
               </div>
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ fontSize: 22, color: "#a5f3fc" }}>Aryan Arora</div>
-                <div style={{ fontSize: 18, color: "#cbd5e1" }}>Production Software Engineer</div>
+                <div style={{ fontSize: 24, fontWeight: 700, color: "#F3F4F6" }}>
+                  Aryan Arora
+                </div>
+                <div style={{ fontSize: 18, color: "#9CA3AF" }}>
+                  Software Engineer · Flutter &amp; Full-Stack Developer
+                </div>
               </div>
             </div>
             <div
               style={{
-                padding: "10px 18px",
-                borderRadius: 999,
-                fontSize: 18,
-                color: "#d1fae5",
-                border: "1px solid rgba(52,211,153,0.22)",
-                background: "rgba(52,211,153,0.12)",
+                padding: "8px 16px",
+                borderRadius: 6,
+                fontSize: 16,
+                color: "#22C55E",
+                border: "1px solid rgba(34, 197, 94, 0.3)",
+                backgroundColor: "rgba(34, 197, 94, 0.1)",
               }}
             >
-              Building Robust Systems
+              Jaipur, India · 3 Years Experience
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 900 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 960 }}>
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                fontSize: 70,
-                lineHeight: 1.02,
+                fontSize: 60,
+                lineHeight: 1.08,
                 fontWeight: 700,
+                color: "#F3F4F6",
               }}
             >
-              <span>Production Software Engineer</span>
-              <span>& Cross-Platform Architect</span>
+              <span>Building Digital Products,</span>
+              <span style={{ color: "#3B82F6" }}>From Mobile to Backend.</span>
             </div>
-            <div style={{ fontSize: 28, lineHeight: 1.4, color: "#cbd5e1" }}>
-              Building scalable AI platforms, real-time engines, and cross-platform mobile applications.
+            <div style={{ fontSize: 24, lineHeight: 1.45, color: "#9CA3AF" }}>
+              Cross-platform Flutter applications, Python FastAPI backends, React/Next.js web
+              platforms, and AI-powered software systems.
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: 16 }}>
-            {["Flutter", "Next.js", "FastAPI", "Realtime"].map((item) => (
-              <div
-                key={item}
-                style={{
-                  padding: "12px 18px",
-                  borderRadius: 999,
-                  fontSize: 20,
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  color: "#e2e8f0",
-                }}
-              >
-                {item}
-              </div>
-            ))}
+          <div style={{ display: "flex", gap: 12 }}>
+            {["Flutter", "Python & FastAPI", "React & Next.js", "PostgreSQL", "OpenAI"].map(
+              (item) => (
+                <div
+                  key={item}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: 6,
+                    fontSize: 18,
+                    backgroundColor: "#171A21",
+                    border: "1px solid #242833",
+                    color: "#D1D5DB",
+                  }}
+                >
+                  {item}
+                </div>
+              )
+            )}
           </div>
         </div>
       </div>
     ),
-    size,
+    size
   );
 }

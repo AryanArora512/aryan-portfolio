@@ -4,6 +4,7 @@ const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./content/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     container: {
@@ -13,45 +14,37 @@ const config: Config = {
     },
     extend: {
       colors: {
-        slateNight: "#060816",
-        panel: "#0D1224",
-        line: "rgba(255,255,255,0.08)",
-        accent: "#7C3AED",
-        cyanGlow: "#22D3EE",
-        emeraldGlow: "#34D399",
-        // Semantic Tokens
-        surface: {
-          50: "rgba(255,255,255,0.02)",
-          100: "rgba(255,255,255,0.04)",
-          200: "rgba(255,255,255,0.08)",
-          300: "rgba(255,255,255,0.12)",
-        },
+        canvas: "#0B0C0F",
+        surface: "#12141A",
+        surfaceSubtle: "#171A21",
+        hairline: "#242833",
+        hairlineHover: "#363C4D",
+        electricBlue: "#3B82F6",
+        electricBlueHover: "#2563EB",
+        statusGreen: "#22C55E",
+        // Semantic aliases preserved for existing secondary pages
+        slateNight: "#0B0C0F",
+        panel: "#12141A",
+        line: "#242833",
+        accent: "#3B82F6",
+        cyanGlow: "#3B82F6",
+        emeraldGlow: "#22C55E",
         brand: {
-          DEFAULT: "#ffffff",
-          muted: "#94a3b8",
+          DEFAULT: "#F3F4F6",
+          muted: "#9CA3AF",
         },
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
-        "2xs": ["0.625rem", { lineHeight: "1rem" }], // 10px
-      },
-      spacing: {
-        18: "4.5rem",
-        22: "5.5rem",
-      },
-      borderRadius: {
-        "4xl": "2rem",
-        "5xl": "2.5rem",
+        "2xs": ["0.6875rem", { lineHeight: "1rem" }],
       },
       boxShadow: {
-        soft: "0 20px 50px rgba(15, 23, 42, 0.45)",
-        glass: "0 20px 80px rgba(8, 15, 31, 0.45)",
-        focus: "0 0 0 2px #22D3EE",
-      },
-      transitionDuration: {
-        250: "250ms",
-      },
-      backgroundImage: {
-        mesh: "radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 35%), radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.18), transparent 30%), radial-gradient(circle at 50% 100%, rgba(52, 211, 153, 0.18), transparent 28%)",
+        soft: "0 12px 32px rgba(0, 0, 0, 0.35)",
+        focus: "0 0 0 2px #3B82F6",
       },
     },
   },

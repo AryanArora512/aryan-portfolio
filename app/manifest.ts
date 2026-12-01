@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Aryan Arora Portfolio",
-    short_name: "Aryan",
+    name: "Aryan Arora | Software Engineer",
+    short_name: "Aryan Arora",
     description:
-      "Portfolio of Aryan Arora, software engineer focused on product systems, AI-enabled experiences, and full-stack engineering.",
+      "Portfolio of Aryan Arora, Software Engineer specializing in Flutter mobile applications, Python FastAPI backends, React/Next.js web apps, and AI integrations.",
     start_url: "/",
     display: "standalone",
-    background_color: "#050816",
-    theme_color: "#050816",
+    background_color: "#0B0C0F",
+    theme_color: "#0B0C0F",
     icons: [
       {
         src: "/icon",

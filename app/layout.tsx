@@ -1,23 +1,48 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const siteUrl = "https://aryan-arora-dev.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Aryan Arora | Software Engineer",
+  title: "Aryan Arora | Software Engineer — Flutter & Full-Stack Developer",
   description:
-    "Aryan Arora is a software engineer building full-stack products, AI-enabled experiences, real-time systems, and production-grade software for startups and businesses.",
-  metadataBase: new URL("https://aryan-arora-dev.vercel.app"),
+    "Aryan Arora is a Software Engineer in Jaipur, India with 3 years of experience building Flutter mobile applications, Python FastAPI backends, React/Next.js web platforms, and AI-powered products.",
+  metadataBase: new URL(siteUrl),
   keywords: [
     "Aryan Arora",
     "Software Engineer",
-    "Full Stack Engineer",
-    "Product Engineer",
-    "AI Engineer",
-    "Next.js developer",
-    "FastAPI developer",
-    "React engineer",
-    "Realtime systems engineer",
-    "Engineering portfolio",
+    "Flutter Developer",
+    "Flutter Developer in Jaipur",
+    "Full Stack Developer",
+    "Python FastAPI Developer",
+    "React Next.js Developer",
+    "Mobile Application Developer",
+    "AI Engineering",
   ],
   alternates: {
     canonical: "/",
@@ -27,18 +52,18 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Aryan Arora | Software Engineer",
+    title: "Aryan Arora | Software Engineer — Flutter & Full-Stack Developer",
     description:
-      "Full-stack products, AI-enabled experiences, realtime systems, and production-grade software shaped with product and engineering rigor.",
-    siteName: "aryan-portfolio",
+      "Building digital products from mobile to backend: cross-platform Flutter apps, FastAPI APIs, Next.js web platforms, and AI-enabled systems.",
+    siteName: "Aryan Arora Portfolio",
     type: "website",
-    url: "https://aryan-arora-dev.vercel.app",
+    url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aryan Arora | Software Engineer",
+    title: "Aryan Arora | Software Engineer — Flutter & Full-Stack Developer",
     description:
-      "Software engineer building full-stack products, AI workflows, realtime systems, and production-ready user experiences.",
+      "3 years of experience building Flutter mobile apps, Python FastAPI backends, Next.js platforms, and AI-powered products.",
   },
   icons: {
     icon: "/icon",
@@ -46,17 +71,17 @@ export const metadata: Metadata = {
   },
 };
 
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-slateNight text-white antialiased flex flex-col min-h-screen">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
+    >
+      <body className="flex min-h-screen flex-col bg-[#0B0C0F] text-[#F3F4F6] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -64,20 +89,24 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Aryan Arora",
-              url: "https://aryan-arora-dev.vercel.app",
-              jobTitle: "Software Engineer",
+              url: siteUrl,
+              jobTitle: "Software Engineer | Flutter & Full-Stack Developer",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Jaipur",
+                addressRegion: "Rajasthan",
+                addressCountry: "IN",
+              },
+              email: "mailto:aroraaryan512@gmail.com",
               sameAs: [
                 "https://github.com/AryanArora512",
-                "https://www.linkedin.com/in/aryan-arora-09435b233/",
-                "https://x.com/aryanarora512"
+                "https://www.linkedin.com/in/aryan-arora-4615b21ab/",
               ],
             }),
           }}
         />
         <Navbar />
-        <main className="flex-1 mt-16 lg:mt-20">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

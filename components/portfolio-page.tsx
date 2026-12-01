@@ -1,49 +1,32 @@
-"use client";
-
+import { HeroSection } from "@/components/sections/HeroSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { SkillsSection } from "@/components/sections/SkillsSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { WorkflowSection } from "@/components/sections/WorkflowSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 import {
-  experiences,
-  faqItems,
-  flagshipProjects,
-  siteUrl,
-} from "./portfolio/content";
-import { PortfolioShell } from "./portfolio/shell";
+  experienceTimeline,
+  featuredProjects,
+  profileConfig,
+} from "@/content/portfolio-data";
 
 const structuredData = [
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Aryan Arora",
-    url: siteUrl,
-    jobTitle: "Software Engineer",
-    email: "mailto:aroraaryan512@gmail.com",
-    telephone: "+91 9928496590",
-    sameAs: ["https://www.linkedin.com/in/aryan-arora-4615b21ab/"],
-    knowsAbout: [
-      "Software engineering",
-      "Product engineering",
-      "Full-stack development",
-      "AI product development",
-      "React",
-      "FastAPI",
-      "Realtime systems",
-      "Mobile engineering",
-    ],
-  },
-  {
-    "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Aryan Arora Engineering",
-    url: siteUrl,
+    name: "Aryan Arora — Software Engineering",
+    url: profileConfig.siteUrl,
     areaServed: "Worldwide",
     description:
-      "Software engineering services focused on product systems, full-stack builds, AI-enabled features, realtime platforms, and production-grade software delivery.",
-    founder: "Aryan Arora",
+      "Software engineering across cross-platform Flutter apps, Python FastAPI backends, React/Next.js web platforms, and AI-powered products.",
+    founder: profileConfig.name,
   },
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Flagship engineering projects",
-    itemListElement: flagshipProjects.map((project, index) => ({
+    name: "Featured Engineering Projects",
+    itemListElement: featuredProjects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: project.title,
@@ -53,24 +36,12 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Professional experience",
-    itemListElement: experiences.map((experience, index) => ({
+    name: "Professional Experience",
+    itemListElement: experienceTimeline.map((experience, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: `${experience.company} - ${experience.title}`,
+      name: `${experience.company} — ${experience.role}`,
       description: experience.summary,
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
     })),
   },
 ];
@@ -80,10 +51,15 @@ export function PortfolioPage() {
     <>
       <script
         type="application/ld+json"
-        suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PortfolioShell />
+      <HeroSection />
+      <CapabilitiesSection />
+      <SkillsSection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <WorkflowSection />
+      <ContactSection />
     </>
   );
 }
